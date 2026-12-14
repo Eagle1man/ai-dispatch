@@ -1,0 +1,601 @@
+/* Базовые переменные темы */
+:root {
+  --accent: #1f6feb;
+  --accent-soft: #e8f1ff;
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #5f6b7a;
+  --border: #dbe3ee;
+  --ok: #1a7f46;
+  --ok-bg: #ecf8f1;
+  --bad: #c0352b;
+  --bad-bg: #fdeceb;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(31, 41, 55, 0.06), 0 1px 3px rgba(31, 41, 55, 0.04);
+  --transition: 180ms ease;
+}
+
+/* Сброс и база */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0 0 0.75em;
+}
+
+ul, ol {
+  margin: 0 0 1em;
+  padding-left: 1.25em;
+}
+
+/* Видимый фокус для клавиатуры */
+:focus-visible {
+  outline: 3px solid rgba(31, 111, 235, 0.35);
+  outline-offset: 2px;
+}
+
+/* Основная сетка приложения */
+.app {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 860px);
+  gap: 24px;
+  align-items: start;
+  justify-content: center;
+}
+
+/* Левая колонка: контент */
+.content {
+  max-width: 860px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Правая колонка: липкая панель прогресса */
+.sidebar {
+  position: sticky;
+  top: 20px;
+  width: 300px;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Бренд/заголовок */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand h1,
+.brand h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.brand .badge {
+  margin-left: auto;
+}
+
+/* Легенда/подсказки к интерфейсу */
+.legend {
+  font-size: 0.92rem;
+  color: var(--muted);
+  background: #fafbfd;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.legend p:last-child {
+  margin-bottom: 0;
+}
+
+/* Карточка теории */
+.theory-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.theory-card h2,
+.theory-card h3 {
+  margin-top: 0;
+  color: #152033;
+}
+
+.theory-card .lead {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.theory-card .takeaway {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: #163a66;
+}
+
+/* Блок станции */
+.station {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.station-header {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.station h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.station .goal {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Вопрос */
+.q {
+  padding: 18px 0;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.q:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.q:first-of-type {
+  padding-top: 0;
+}
+
+.q-text {
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: #1a2432;
+}
+
+/* Поле ввода ответа */
+.q-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #c9d5e3;
+  border-radius: 10px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.q-input:hover {
+  border-color: #8fb3e8;
+}
+
+.q-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.12);
+  outline: none;
+}
+
+textarea.q-input {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Варианты ответа */
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+
+.choice-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #dbe4ef;
+  border-radius: 10px;
+  background: #fbfcfe;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.choice-opt:hover {
+  background: #f3f7fc;
+  border-color: #b9cce3;
+}
+
+.choice-opt input[type="radio"],
+.choice-opt input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.choice-opt span {
+  flex: 1;
+}
+
+/* Кнопка проверки */
+.check-btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: #f3f8ff;
+  border: 1px solid #bfd4f2;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.check-btn:hover {
+  background: #e8f1ff;
+  border-color: #9fc0ee;
+}
+
+.check-btn:active {
+  transform: translateY(1px);
+}
+
+/* Обратная связь по ответу */
+.q-feedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.q-feedback:empty {
+  display: none;
+}
+
+/* Состояния верно/неверно */
+.ok {
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-color: #cde7d8;
+}
+
+.bad {
+  color: var(--bad);
+  background: var(--bad-bg);
+  border-color: #f2d1ce;
+}
+
+/* Подсказка */
+.hint {
+  margin-top: 8px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  color: #6a5a1a;
+  background: #fffaf0;
+  border: 1px solid #f0e2b8;
+  border-radius: 10px;
+}
+
+/* Метка/пилюля */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #24508f;
+  background: var(--accent-soft);
+  border: 1px solid #cfe0f7;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Прогресс-бар */
+.progress {
+  width: 100%;
+  height: 12px;
+  background: #e8edf3;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #dde5ef;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  min-width: 0;
+  background: linear-gradient(90deg, #3a86f7, var(--accent));
+  border-radius: inherit;
+  transition: width 300ms ease;
+}
+
+/* Таймер */
+.timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  padding: 10px 14px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #173a63;
+  background: #f2f7ff;
+  border: 1px solid #cfe0f7;
+  border-radius: 12px;
+}
+
+.timer.warn {
+  color: #8a2a12;
+  background: #fff3ef;
+  border-color: #f2cfc6;
+}
+
+/* Сертификат/итоговый блок */
+.certificate {
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+  border: 2px solid #cfe0f7;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  text-align: center;
+}
+
+.certificate h2 {
+  color: #153a66;
+  margin-bottom: 8px;
+}
+
+.certificate .score {
+  justify-content: center;
+  margin: 10px auto;
+}
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition), border-color var(--transition),
+    color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(31, 111, 235, 0.2);
+}
+
+.btn-primary:hover {
+  background: #1a62d4;
+  border-color: #1a62d4;
+}
+
+.btn-ghost {
+  color: var(--accent);
+  background: transparent;
+  border-color: #bfd4f2;
+}
+
+.btn-ghost:hover {
+  background: #f3f8ff;
+  border-color: #9fc0ee;
+}
+
+/* Бейдж */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #35506f;
+  background: #eef3f8;
+  border: 1px solid #d8e3ef;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Счёт */
+.score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #173a63;
+}
+
+.score strong {
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.score small {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Подвал */
+.footer {
+  margin-top: 8px;
+  padding: 18px 4px 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+/* Скрытый текст для доступности */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 1, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Адаптив: одна колонка на узких экранах */
+@media (max-width: 899px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: 16px 14px 28px;
+    gap: 16px;
+  }
+
+  .content {
+    max-width: none;
+  }
+
+  .sidebar {
+    position: static;
+    width: auto;
+  }
+
+  .theory-card,
+  .station,
+  .certificate {
+    padding: 18px;
+  }
+}
+
+/* Уважение настройки уменьшения движения */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Печать: только контент, без лишнего */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .app {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .sidebar,
+  .btn,
+  .check-btn,
+  .timer {
+    display: none !important;
+  }
+
+  .theory-card,
+  .station,
+  .certificate,
+  .q-feedback,
+  .hint,
+  .legend {
+    box-shadow: none !important;
+  }
+
+  .theory-card,
+  .station,
+  .certificate {
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.9em;
+    color: #444;
+  }
+}

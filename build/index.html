@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ-диспетчер: собери смену за 90 минут</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-title">ИИ-диспетчер: собери смену за 90 минут</div><div class="brand-org">Южный университет</div><div class="brand-course">Введение в искусственный интеллект</div></div>
+      <div class="legend"><ul><li>Вы — стажёр диспетчерской службы логистической компании «ТрансЛайн». За одну смену вам нужно обработать входящие заявки, построить маршрут доставки, спрогнозировать спрос на завтра и настроить чат-бота поддержки клиентов. На последней станции вы проверите ответ ИИ и решите, можно ли ему доверять. Успейте собрать всю смену за 90 минут.</li></ul></div>
+      <div class="timer" id="timer">90:00</div>
+      <div class="progress">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div id="progress-text">Прогресс: 0 / 30</div>
+      <div id="score-text">Баллы: 0 / 100</div>
+      <nav class="nav"><a class="nav-link" href="#theory-1">1. Что такое ИИ и где он в логистике</a><a class="nav-link" href="#theory-2">2. Как языковая модель отвечает</a><a class="nav-link" href="#theory-3">3. Как поставить задачу ИИ (промпт)</a><a class="nav-link" href="#theory-4">4. Риски и ответственность при работе с ИИ</a><a class="nav-link" href="#station-1">Станция 1. Разбор заявок</a><a class="nav-link" href="#station-2">Станция 2. Маршрут из 5 точек</a><a class="nav-link" href="#station-3">Станция 3. Прогноз спроса на завтра</a><a class="nav-link" href="#station-4">Станция 4. Промпт для чат-бота поддержки</a><a class="nav-link" href="#station-5">Станция 5. Проверка ответа ИИ</a><a class="nav-link" href="#quiz">Квиз (10 вопросов)</a></nav>
+      <div class="sidebar-actions">
+        <button type="button" class="btn" id="btn-finish">Завершить</button>
+        <button type="button" class="btn" id="btn-reset">Сбросить</button>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="page-header">
+        <h1>ИИ-диспетчер: собери смену за 90 минут</h1>
+        <p class="page-subtitle">Практический урок: теория, 5 станций и итоговый квиз.</p>
+      </header>
+
+      <section class="theory-block" id="theory">
+        <h2 class="section-title">Теория</h2>
+        <section class="theory-section" id="theory-1"><article class="theory-card" data-id="theory-01"><h2>1. Что такое ИИ и где он в логистике</h2><p class="lead">Искусственный интеллект уже помогает логистам каждый день. Разберёмся простыми словами, что это такое и где его границы.</p><ul><li>ИИ — это не «умная программа», а система, которая сама находит закономерности в данных: учится на примерах и замечает повторяющиеся связи.</li><li>Обычная программа работает по правилам, которые заранее прописал человек. ИИ получает данные и сам выучивает правила по этим данным.</li><li>В логистике ИИ помогает прогнозировать спрос, строить удобные маршруты доставки, сортировать посылки на складе и отвечать клиентам в чат-боте.</li><li>ИИ не понимает смысл как человек, не принимает ответственных решений за людей и может ошибаться, если данные плохие или неполные.</li></ul><p class="example"><strong>Пример:</strong> Система смотрит на продажи напитков за прошлые месяцы и подсказывает, сколько коробок завезти в магазин завтра, чтобы товар не закончился и не залежался на складе.</p><p class="takeaway"><strong>Запомнить:</strong> ИИ учится на данных и помогает в рутине, но ответственность и окончательное решение остаются за человеком.</p></article></section><section class="theory-section" id="theory-2"><article class="theory-card" data-id="theory-02"><h2>2. Как языковая модель отвечает</h2><p class="lead">Языковая модель собирает ответ слово за словом, выбирая вероятное продолжение. Она не понимает задачу как человек и не сверяется с реальными данными сама.</p><ul><li>Модель предсказывает следующее слово, а не ищет готовый правильный ответ.</li><li>Она не «знает» факты, а угадывает продолжение по вероятностям из обучающих данных.</li><li>Поэтому модель может уверенно ошибаться — это называют галлюцинацией.</li><li>Ответ зависит от контекста запроса: формулировка и детали меняют результат.</li><li>Факты из ответа нужно обязательно проверять по надёжным источникам.</li></ul><p class="example"><strong>Пример:</strong> Чат-бот уверенно назвал клиенту неверный тариф на срочную доставку, хотя в прайс-листе была другая цена.</p><p class="takeaway"><strong>Запомнить:</strong> Красивый ответ не значит верный</p></article></section><section class="theory-section" id="theory-3"><article class="theory-card" data-id="theory-03"><h2>3. Как поставить задачу ИИ (промпт)</h2><p class="lead">Промпт — это чёткая инструкция для ИИ. От того, как вы сформулируете задачу, зависит, будет ли ответ полезным или бесполезным.</p><ul><li>Хороший промпт состоит из 4 частей: роль (кем должен быть ИИ), данные (что ему известно), правило (что делать и чего нельзя) и формат (как оформить ответ).</li><li>Чем конкретнее задача, тем лучше результат. Плохой запрос: «Напиши ответ клиенту». Хороший: «Ты оператор доставки. Клиент ждёт заказ №215 уже 40 минут. Напиши вежливый ответ из 3 предложений: извинись, назови новый срок 15 минут, предложи промокод».</li><li>Добавляйте правило безопасности: «Если не знаешь точного ответа — скажи об этом и предложи уточнить у человека». Так ИИ реже будет выдумывать.</li><li>Перед отправкой промпта проверьте: понятно ли, какой результат вы ждёте и по каким данным ИИ должен отвечать.</li></ul><p class="example"><strong>Пример:</strong> Промпт для чат-бота доставки: «Ты чат-бот службы доставки. Клиент спрашивает, где его заказ. Данные: номер заказа берётся из сообщения клиента, статус — из системы. Правило: не обещай точное время, если статуса нет; если не знаешь — скажи и предложи связаться с оператором. Формат: ответ из 2–3 коротких предложений, вежливый тон».</p><p class="takeaway"><strong>Запомнить:</strong> Промпт — это техническое задание, а не вопрос.</p></article></section><section class="theory-section" id="theory-4"><article class="theory-card" data-id="theory-04"><h2>4. Риски и ответственность при работе с ИИ</h2><p class="lead">ИИ экономит время, но использовать его нужно осторожно. Важно понимать риски и помнить, кто отвечает за итоговое решение.</p><ul><li>Нельзя бездумно вставлять в чат-бот персональные данные клиентов, номера договоров и внутренние документы — они могут попасть к посторонним или сохраниться в системе.</li><li>ИИ учится на данных, поэтому может повторять чужие ошибки и предвзятость: если данные были однобокими, ответ тоже получится неточным или несправедливым.</li><li>ИИ может ошибиться или выдумать правдоподобный ответ. Ответственность за решение несёт человек и компания, а не программа.</li><li>ИИ предлагает варианты и подсказывает, но окончательное решение всегда принимает человек — особенно когда речь о сроках, деньгах и безопасности.</li><li>Если ответ ИИ вызывает сомнение, нужно проверить его по документам, данным или спросить коллегу, а не отправлять клиенту непроверенную информацию.</li></ul><p class="example"><strong>Пример:</strong> Диспетчер спросил чат-бота о сроке доставки и, не проверив ответ, отправил клиенту выдуманный срок. Груз пришёл позже, клиент пожаловался — отвечать пришлось компании и самому диспетчеру, а не ИИ.</p><p class="takeaway"><strong>Запомнить:</strong> ИИ — инструмент, ответственность на человеке.</p></article></section>
+      </section>
+
+      <section class="stations-block" id="stations">
+        <h2 class="section-title">Практические станции</h2>
+        <section class="station" id="station-1" data-id="station-01"><h2>Станция 1. Разбор заявок</h2><p class="goal"><strong>Цель:</strong> Научиться быстро находить проблемы в списке заявок: опоздания, перегрузы и дубли.</p><p class="brief">Вы стажёр логистической компании. Диспетчер передал вам 20 заявок на доставку за 01.12.2026–10.12.2026. Ваша задача — проверить список и отметить проблемы до начала смены. Откройте файл orders.csv и ответьте на вопросы. Будьте внимательны: ошибки в заявках могут сорвать доставку.</p><p class="data-note">Данные: <code>orders.csv</code></p><div class="questions"><div class="q" data-qid="s1-q1" data-points="5"><p class="q-text">Сколько заявок с опозданием и какие это номера?</p><p class="hint">Подсказка: Фильтр по статусу «опоздание».</p><textarea class="q-input" name="s1-q1" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s1-q1">Проверить</button><div class="q-feedback" data-qid="s1-q1"></div></div><div class="q" data-qid="s1-q2" data-points="5"><p class="q-text">Какие заявки перегружены (вес больше 1500 кг) и что должен сделать диспетчер?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="s1-q2-A"><input type="radio" id="s1-q2-A" name="s1-q2" value="A"> <span class="choice-text">A) Z-006, Z-010, Z-016 — разделить груз или выделить дополнительный транспорт</span></label><label class="choice-opt" for="s1-q2-B"><input type="radio" id="s1-q2-B" name="s1-q2" value="B"> <span class="choice-text">B) Z-006, Z-010, Z-014 — увеличить срок доставки</span></label><label class="choice-opt" for="s1-q2-C"><input type="radio" id="s1-q2-C" name="s1-q2" value="C"> <span class="choice-text">C) Z-008, Z-010, Z-016 — отменить заявки</span></label></div><button type="button" class="check-btn" data-qid="s1-q2">Проверить</button><div class="q-feedback" data-qid="s1-q2"></div></div><div class="q" data-qid="s1-q3" data-points="4"><p class="q-text">Какие заявки являются дублями и по каким признакам вы их нашли?</p><p class="hint">Подсказка: Сравните город, дату и вес.</p><textarea class="q-input" name="s1-q3" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s1-q3">Проверить</button><div class="q-feedback" data-qid="s1-q3"></div></div><div class="q" data-qid="s1-q4" data-points="4"><p class="q-text">Какой вывод диспетчеру стоит сделать по итогам разбора заявок?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="s1-q4-A"><input type="radio" id="s1-q4-A" name="s1-q4" value="A"> <span class="choice-text">A) Все заявки можно отправить как есть, проблем нет</span></label><label class="choice-opt" for="s1-q4-B"><input type="radio" id="s1-q4-B" name="s1-q4" value="B"> <span class="choice-text">B) Нужно устранить дубли, переназначить транспорт для перегрузов и разобраться с причинами опозданий</span></label><label class="choice-opt" for="s1-q4-C"><input type="radio" id="s1-q4-C" name="s1-q4" value="C"> <span class="choice-text">C) Достаточно только связаться с клиентами по опозданиям, остальное не важно</span></label></div><button type="button" class="check-btn" data-qid="s1-q4">Проверить</button><div class="q-feedback" data-qid="s1-q4"></div></div></div><p class="deliverable"><strong>Что сдать:</strong> Короткая заметка диспетчеру: список опозданий, перегрузов и дублей с предлагаемым действием.</p></section><section class="station" id="station-2" data-id="station-02"><h2>Станция 2. Маршрут из 5 точек</h2><p class="goal"><strong>Цель:</strong> Научиться считать время маршрута и выбирать порядок точек так, чтобы уложиться в рабочую смену.</p><p class="brief">Склад находится в Челябинске. Нужно развезти груз 4 клиентам: Екатеринбург (210 км от склада), Тюмень (390 км), Курган (260 км), Магнитогорск (420 км). Машина выезжает в 8:00, скорость 60 км/ч, разгрузка на каждой точке — 40 минут, рабочая смена — 10 часов. Для расчёта кольцевого маршрута используйте порядок и расстояния между соседними точками: Челябинск → Курган 260 км → Екатеринбург 270 км → Тюмень 200 км → Магнитогорск 640 км → Челябинск 420 км. Всего в маршруте 5 точек: склад и 4 клиента.</p><p class="data-note">Данные: не требуются</p><div class="questions"><div class="q" data-qid="s2-q1" data-points="5"><p class="q-text">Какой маршрут укладывается в рабочую смену 10 часов?</p><p class="hint">Подсказка: Посчитай время в пути (расстояние / 60) и прибавь по 40 минут на каждую разгрузку.</p><div class="q-options"><label class="choice-opt" for="s2-q1-A"><input type="radio" id="s2-q1-A" name="s2-q1" value="A"> <span class="choice-text">A) Туда-обратно в Екатеринбург: 210 км + 210 км, 1 разгрузка</span></label><label class="choice-opt" for="s2-q1-B"><input type="radio" id="s2-q1-B" name="s2-q1" value="B"> <span class="choice-text">B) Кольцо Челябинск → Курган → Екатеринбург → Челябинск: 260 + 270 + 210 км, 2 разгрузки</span></label><label class="choice-opt" for="s2-q1-C"><input type="radio" id="s2-q1-C" name="s2-q1" value="C"> <span class="choice-text">C) Туда-обратно в Тюмень: 390 км + 390 км, 1 разгрузка</span></label></div><button type="button" class="check-btn" data-qid="s2-q1">Проверить</button><div class="q-feedback" data-qid="s2-q1"></div></div><div class="q" data-qid="s2-q2" data-points="5"><p class="q-text">Что важнее при планировании маршрута на день?</p><p class="hint">Подсказка: Подумай, что случится, если маршрут красивый по километрам, но водитель не успевает.</p><div class="q-options"><label class="choice-opt" for="s2-q2-A"><input type="radio" id="s2-q2-A" name="s2-q2" value="A"> <span class="choice-text">A) Сделать путь как можно короче, даже если в смену не уложимся</span></label><label class="choice-opt" for="s2-q2-B"><input type="radio" id="s2-q2-B" name="s2-q2" value="B"> <span class="choice-text">B) Сначала убедиться, что маршрут укладывается в смену и дедлайны, а потом уже сокращать путь</span></label><label class="choice-opt" for="s2-q2-C"><input type="radio" id="s2-q2-C" name="s2-q2" value="C"> <span class="choice-text">C) Не считать время заранее, главное — выехать пораньше</span></label></div><button type="button" class="check-btn" data-qid="s2-q2">Проверить</button><div class="q-feedback" data-qid="s2-q2"></div></div><div class="q" data-qid="s2-q3" data-points="4"><p class="q-text">Посчитай время кольцевого маршрута: Челябинск → Курган (260 км) → Екатеринбург (270 км) → Тюмень (200 км) → Магнитогорск (640 км) → Челябинск (420 км). Скорость 60 км/ч, разгрузка 40 минут на каждой из 4 точек. Сколько всего займёт маршрут?</p><p class="hint">Подсказка: Сложи все километры, раздели на 60, потом прибавь 4 разгрузки по 40 минут.</p><textarea class="q-input" name="s2-q3" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s2-q3">Проверить</button><div class="q-feedback" data-qid="s2-q3"></div></div><div class="q" data-qid="s2-q4" data-points="4"><p class="q-text">Предложи порядок точек, чтобы уложиться в смену 10 часов. Можно выбрать не все точки. Укажи порядок и посчитай время.</p><p class="hint">Подсказка: Посмотри на расстояния от склада и попробуй маршрут только до одной ближайшей точки.</p><textarea class="q-input" name="s2-q4" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s2-q4">Проверить</button><div class="q-feedback" data-qid="s2-q4"></div></div></div><p class="deliverable"><strong>Что сдать:</strong> Запиши выбранный маршрут, расчёт времени (дорога + разгрузки) и вывод: укладывается ли он в смену 10 часов.</p></section><section class="station" id="station-3" data-id="station-03"><h2>Станция 3. Прогноз спроса на завтра</h2><p class="goal"><strong>Цель:</strong> Научиться считать простой прогноз по данным и понимать, когда он может ошибиться.</p><p class="brief">Вы помогаете диспетчеру склада. За последние 7 дней заказов было так: понедельник — 120, вторник — 135, среда — 128, четверг — 150, пятница — 142, суббота — 160, воскресенье — 155. Завтра снова понедельник. Нужно оценить спрос и понять, чему нельзя слепо доверять.</p><p class="data-note">Данные: <code>встроенные данные (7 дней)</code></p><div class="questions"><div class="q" data-qid="s3-q1" data-points="5"><p class="q-text">Какой прогноз числа заказов на завтра ближе всего к данным за эти 7 дней?</p><p class="hint">Подсказка: Посчитайте среднее по всем 7 дням.</p><div class="q-options"><label class="choice-opt" for="s3-q1-A"><input type="radio" id="s3-q1-A" name="s3-q1" value="A"> <span class="choice-text">A) 110 заказов</span></label><label class="choice-opt" for="s3-q1-B"><input type="radio" id="s3-q1-B" name="s3-q1" value="B"> <span class="choice-text">B) 141 заказ</span></label><label class="choice-opt" for="s3-q1-C"><input type="radio" id="s3-q1-C" name="s3-q1" value="C"> <span class="choice-text">C) 170 заказов</span></label></div><button type="button" class="check-btn" data-qid="s3-q1">Проверить</button><div class="q-feedback" data-qid="s3-q1"></div></div><div class="q" data-qid="s3-q2" data-points="5"><p class="q-text">Что будет, если модель обучили только на буднях (понедельник–пятница)?</p><p class="hint">Подсказка: Сравните заказы в будни и в выходные.</p><div class="q-options"><label class="choice-opt" for="s3-q2-A"><input type="radio" id="s3-q2-A" name="s3-q2" value="A"> <span class="choice-text">A) Модель станет точнее в выходные</span></label><label class="choice-opt" for="s3-q2-B"><input type="radio" id="s3-q2-B" name="s3-q2" value="B"> <span class="choice-text">B) Модель не увидит высокий спрос выходных и будет занижать прогноз</span></label><label class="choice-opt" for="s3-q2-C"><input type="radio" id="s3-q2-C" name="s3-q2" value="C"> <span class="choice-text">C) Ничего не изменится, дни недели не важны</span></label></div><button type="button" class="check-btn" data-qid="s3-q2">Проверить</button><div class="q-feedback" data-qid="s3-q2"></div></div><div class="q" data-qid="s3-q3" data-points="4"><p class="q-text">Посчитайте среднее число заказов за 7 дней. Ответ округлите до целого числа.</p><p class="hint">Подсказка: Сложите все 7 чисел и разделите на 7.</p><textarea class="q-input" name="s3-q3" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s3-q3">Проверить</button><div class="q-feedback" data-qid="s3-q3"></div></div><div class="q" data-qid="s3-q4" data-points="4"><p class="q-text">Назовите 2 фактора, которые могут сломать прогноз спроса на завтра.</p><p class="hint">Подсказка: Подумайте, что резко меняет число заказов.</p><textarea class="q-input" name="s3-q4" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s3-q4">Проверить</button><div class="q-feedback" data-qid="s3-q4"></div></div></div><p class="deliverable"><strong>Что сдать:</strong> Запишите среднее за 7 дней, выбранный прогноз на завтра и два фактора, которые могут сделать прогноз неверным.</p></section><section class="station" id="station-4" data-id="station-04"><h2>Станция 4. Промпт для чат-бота поддержки</h2><p class="goal"><strong>Цель:</strong> Научиться писать понятный промпт, чтобы бот отвечал честно и по делу.</p><p class="brief">Клиент пишет в чат: «Где моя посылка?» У бота есть только номер заявки. Твоя задача — составить промпт, чтобы бот отвечал вежливо, по делу и не выдумывал сроки доставки.</p><p class="data-note">Данные: не требуются</p><div class="questions"><div class="q" data-qid="s4-q1" data-points="5"><p class="q-text">Клиент пишет: «Где моя посылка?» У бота есть только номер заявки. Напиши промпт из 4 частей: роль, данные, правило и формат ответа.</p><p class="hint">Подсказка: Назови все 4 части по имени.</p><textarea class="q-input" name="s4-q1" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s4-q1">Проверить</button><div class="q-feedback" data-qid="s4-q1"></div></div><div class="q" data-qid="s4-q2" data-points="5"><p class="q-text">Что бот должен написать клиенту, если по номеру заявки данных нет?</p><p class="hint">Подсказка: Бот не угадывает, а зовёт человека.</p><textarea class="q-input" name="s4-q2" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s4-q2">Проверить</button><div class="q-feedback" data-qid="s4-q2"></div></div><div class="q" data-qid="s4-q3" data-points="4"><p class="q-text">Какой промпт лучше для этого бота и почему?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="s4-q3-A"><input type="radio" id="s4-q3-A" name="s4-q3" value="A"> <span class="choice-text">A) Ответь клиенту, где его посылка. Придумай правдоподобный срок доставки.</span></label><label class="choice-opt" for="s4-q3-B"><input type="radio" id="s4-q3-B" name="s4-q3" value="B"> <span class="choice-text">B) Ты вежливый оператор поддержки. Данные: номер заявки. Правило: не выдумывай сроки и статус. Формат: короткий ответ по делу, что известно и что сделать дальше.</span></label><label class="choice-opt" for="s4-q3-C"><input type="radio" id="s4-q3-C" name="s4-q3" value="C"> <span class="choice-text">C) Пиши длинно и подробно, добавь рекламу компании.</span></label></div><button type="button" class="check-btn" data-qid="s4-q3">Проверить</button><div class="q-feedback" data-qid="s4-q3"></div></div><div class="q" data-qid="s4-q4" data-points="4"><p class="q-text">Что нельзя разрешать боту поддержки?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="s4-q4-A"><input type="radio" id="s4-q4-A" name="s4-q4" value="A"> <span class="choice-text">A) Отвечать вежливо и по делу.</span></label><label class="choice-opt" for="s4-q4-B"><input type="radio" id="s4-q4-B" name="s4-q4" value="B"> <span class="choice-text">B) Просить номер заявки, если его нет.</span></label><label class="choice-opt" for="s4-q4-C"><input type="radio" id="s4-q4-C" name="s4-q4" value="C"> <span class="choice-text">C) Выдумывать сроки доставки и статус посылки.</span></label></div><button type="button" class="check-btn" data-qid="s4-q4">Проверить</button><div class="q-feedback" data-qid="s4-q4"></div></div></div><p class="deliverable"><strong>Что сдать:</strong> Запиши готовый промпт из 4 частей и ответ бота на случай, когда данных по заявке нет.</p></section><section class="station" id="station-5" data-id="station-05"><h2>Станция 5. Проверка ответа ИИ</h2><p class="goal"><strong>Цель:</strong> Научиться находить выдуманные факты в ответе нейросети и исправлять их.</p><p class="brief">Чат-бот логистической компании ответил клиенту: «Доставка из Челябинска в Тюмень занимает 3 часа, тариф 12 рублей за кг, а по понедельникам склад не работает». Перед отправкой нужно проверить ответ. На самом деле расстояние 390 км, дорога занимает примерно 6,5 часов, тариф 18 рублей за кг, а склад работает ежедневно. Найди ошибки и подготовь правильный ответ.</p><p class="data-note">Данные: <code>ответ чат-бота</code></p><div class="questions"><div class="q" data-qid="s5-q1" data-points="5"><p class="q-text">Какие утверждения в ответе ИИ неверные?</p><p class="hint">Подсказка: Сверь каждое число и факт с реальными данными.</p><div class="q-options"><label class="choice-opt" for="s5-q1-A"><input type="radio" id="s5-q1-A" name="s5-q1" value="A"> <span class="choice-text">A) Неверны только время в пути и тариф</span></label><label class="choice-opt" for="s5-q1-B"><input type="radio" id="s5-q1-B" name="s5-q1" value="B"> <span class="choice-text">B) Неверны время в пути, тариф и день работы склада</span></label><label class="choice-opt" for="s5-q1-C"><input type="radio" id="s5-q1-C" name="s5-q1" value="C"> <span class="choice-text">C) Неверно только то, что склад не работает по понедельникам</span></label><label class="choice-opt" for="s5-q1-D"><input type="radio" id="s5-q1-D" name="s5-q1" value="D"> <span class="choice-text">D) Все утверждения в ответе верные</span></label></div><button type="button" class="check-btn" data-qid="s5-q1">Проверить</button><div class="q-feedback" data-qid="s5-q1"></div></div><div class="q" data-qid="s5-q2" data-points="5"><p class="q-text">Почему нейросеть могла дать такой ответ?</p><p class="hint">Подсказка: Нейросеть подбирает вероятный текст, а не проверяет факты.</p><div class="q-options"><label class="choice-opt" for="s5-q2-A"><input type="radio" id="s5-q2-A" name="s5-q2" value="A"> <span class="choice-text">A) Она может уверенно придумать правдоподобные, но неверные факты</span></label><label class="choice-opt" for="s5-q2-B"><input type="radio" id="s5-q2-B" name="s5-q2" value="B"> <span class="choice-text">B) Она специально хотела обмануть клиента</span></label><label class="choice-opt" for="s5-q2-C"><input type="radio" id="s5-q2-C" name="s5-q2" value="C"> <span class="choice-text">C) Она всегда берёт данные только из официальных документов компании</span></label><label class="choice-opt" for="s5-q2-D"><input type="radio" id="s5-q2-D" name="s5-q2" value="D"> <span class="choice-text">D) Если ответ написан уверенно, в нём не может быть ошибок</span></label></div><button type="button" class="check-btn" data-qid="s5-q2">Проверить</button><div class="q-feedback" data-qid="s5-q2"></div></div><div class="q" data-qid="s5-q3" data-points="4"><p class="q-text">Как проверить факты из ответа ИИ про доставку?</p><p class="hint">Подсказка: Где можно найти реальные цифры по маршруту и тарифу?</p><textarea class="q-input" name="s5-q3" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s5-q3">Проверить</button><div class="q-feedback" data-qid="s5-q3"></div></div><div class="q" data-qid="s5-q4" data-points="4"><p class="q-text">Что написать клиенту вместо выдуманных цифр?</p><p class="hint">Подсказка: Дай честный ответ с правильными числами.</p><textarea class="q-input" name="s5-q4" rows="3" placeholder="Введите ответ"></textarea><button type="button" class="check-btn" data-qid="s5-q4">Проверить</button><div class="q-feedback" data-qid="s5-q4"></div></div></div><p class="deliverable"><strong>Что сдать:</strong> Запиши список ложных утверждений и правильный вариант ответа клиенту.</p></section>
+      </section>
+
+      <section class="quiz-section" id="quiz"><h2>Итоговый квиз</h2><div class="questions"><div class="q" data-qid="q1" data-points="1"><p class="q-text">Складская программа сама начала лучше предлагать, куда поставить товар, после анализа прошлых отгрузок. Что это говорит о системе?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q1-A"><input type="radio" id="q1-A" name="q1" value="A"> <span class="choice-text">A) Она нашла закономерности в данных и использует их для новых решений</span></label><label class="choice-opt" for="q1-B"><input type="radio" id="q1-B" name="q1" value="B"> <span class="choice-text">B) Она работает только потому, что в неё заранее вписали все готовые ответы</span></label><label class="choice-opt" for="q1-C"><input type="radio" id="q1-C" name="q1" value="C"> <span class="choice-text">C) Она стала искусственным интеллектом только после подключения к интернету</span></label><label class="choice-opt" for="q1-D"><input type="radio" id="q1-D" name="q1" value="D"> <span class="choice-text">D) Она не может ошибаться, раз сама улучшила результат</span></label></div><button type="button" class="check-btn" data-qid="q1">Проверить</button><div class="q-feedback" data-qid="q1"></div></div><div class="q" data-qid="q2" data-points="1"><p class="q-text">Почему диспетчеру полезно доверить ИИ первичную сортировку однотипных заявок?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q2-A"><input type="radio" id="q2-A" name="q2" value="A"> <span class="choice-text">A) Тогда диспетчер вообще не нужен на смене</span></label><label class="choice-opt" for="q2-B"><input type="radio" id="q2-B" name="q2" value="B"> <span class="choice-text">B) Потому что ИИ лучше человека понимает эмоции клиента по телефону</span></label><label class="choice-opt" for="q2-C"><input type="radio" id="q2-C" name="q2" value="C"> <span class="choice-text">C) ИИ быстро разбирает рутину, а человек проверяет сложные и спорные случаи</span></label><label class="choice-opt" for="q2-D"><input type="radio" id="q2-D" name="q2" value="D"> <span class="choice-text">D) Потому что после сортировки заявки уже не нужно проверять</span></label></div><button type="button" class="check-btn" data-qid="q2">Проверить</button><div class="q-feedback" data-qid="q2"></div></div><div class="q" data-qid="q3" data-points="1"><p class="q-text">Чат-бот уверенно написал клиенту несуществующий номер склада. Почему так могло получиться?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q3-A"><input type="radio" id="q3-A" name="q3" value="A"> <span class="choice-text">A) Чат-бот специально решил обмануть клиента</span></label><label class="choice-opt" for="q3-B"><input type="radio" id="q3-B" name="q3" value="B"> <span class="choice-text">B) Он подбирает правдоподобное продолжение текста, а не проверяет факт по базе</span></label><label class="choice-opt" for="q3-C"><input type="radio" id="q3-C" name="q3" value="C"> <span class="choice-text">C) Любая языковая модель всегда знает точные номера всех складов</span></label><label class="choice-opt" for="q3-D"><input type="radio" id="q3-D" name="q3" value="D"> <span class="choice-text">D) Ошибка возникла только потому, что вопрос был написан по-русски</span></label></div><button type="button" class="check-btn" data-qid="q3">Проверить</button><div class="q-feedback" data-qid="q3"></div></div><div class="q" data-qid="q4" data-points="1"><p class="q-text">Вы попросили ИИ составить ответ клиенту о задержке груза. Как модель получает свой ответ?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q4-A"><input type="radio" id="q4-A" name="q4" value="A"> <span class="choice-text">A) Она звонит на склад и узнаёт ситуацию в реальном времени</span></label><label class="choice-opt" for="q4-B"><input type="radio" id="q4-B" name="q4" value="B"> <span class="choice-text">B) Она понимает задачу как человек и выбирает единственно правильный текст</span></label><label class="choice-opt" for="q4-C"><input type="radio" id="q4-C" name="q4" value="C"> <span class="choice-text">C) Она копирует ответ из одного проверенного учебника</span></label><label class="choice-opt" for="q4-D"><input type="radio" id="q4-D" name="q4" value="D"> <span class="choice-text">D) Она предсказывает подходящие слова на основе вашего запроса и данных обучения</span></label></div><button type="button" class="check-btn" data-qid="q4">Проверить</button><div class="q-feedback" data-qid="q4"></div></div><div class="q" data-qid="q5" data-points="1"><p class="q-text">Вы хотите, чтобы ИИ помог написать сообщение водителю о переносе доставки. Что лучше добавить в запрос?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q5-A"><input type="radio" id="q5-A" name="q5" value="A"> <span class="choice-text">A) Только слово «напиши» без деталей</span></label><label class="choice-opt" for="q5-B"><input type="radio" id="q5-B" name="q5" value="B"> <span class="choice-text">B) Роль, задачу, известные факты и нужный формат ответа</span></label><label class="choice-opt" for="q5-C"><input type="radio" id="q5-C" name="q5" value="C"> <span class="choice-text">C) Как можно больше сложных терминов, даже если они не относятся к делу</span></label><label class="choice-opt" for="q5-D"><input type="radio" id="q5-D" name="q5" value="D"> <span class="choice-text">D) Просьбу угадать адрес и время, которые вы не указали</span></label></div><button type="button" class="check-btn" data-qid="q5">Проверить</button><div class="q-feedback" data-qid="q5"></div></div><div class="q" data-qid="q6" data-points="1"><p class="q-text">Какой запрос скорее даст полезный черновик письма поставщику?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q6-A"><input type="radio" id="q6-A" name="q6" value="A"> <span class="choice-text">A) «Ты диспетчер. Напиши короткое вежливое письмо поставщику: рейс №245 задерживается на 2 часа, новый ETA 16:30»</span></label><label class="choice-opt" for="q6-B"><input type="radio" id="q6-B" name="q6" value="B"> <span class="choice-text">B) «Напиши что-нибудь про поставку»</span></label><label class="choice-opt" for="q6-C"><input type="radio" id="q6-C" name="q6" value="C"> <span class="choice-text">C) «Сделай нормально»</span></label><label class="choice-opt" for="q6-D"><input type="radio" id="q6-D" name="q6" value="D"> <span class="choice-text">D) «Письмо срочно!!!»</span></label></div><button type="button" class="check-btn" data-qid="q6">Проверить</button><div class="q-feedback" data-qid="q6"></div></div><div class="q" data-qid="q7" data-points="1"><p class="q-text">Какие данные опаснее всего вставлять в публичный чат-бот при работе с заявками?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q7-A"><input type="radio" id="q7-A" name="q7" value="A"> <span class="choice-text">A) Общий вопрос о том, как вежливо ответить клиенту</span></label><label class="choice-opt" for="q7-B"><input type="radio" id="q7-B" name="q7" value="B"> <span class="choice-text">B) Учебный пример маршрута без имён и номеров</span></label><label class="choice-opt" for="q7-C"><input type="radio" id="q7-C" name="q7" value="C"> <span class="choice-text">C) Список с фамилиями клиентов, телефонами и адресами доставки</span></label><label class="choice-opt" for="q7-D"><input type="radio" id="q7-D" name="q7" value="D"> <span class="choice-text">D) Просьбу проверить текст сообщения на ошибки</span></label></div><button type="button" class="check-btn" data-qid="q7">Проверить</button><div class="q-feedback" data-qid="q7"></div></div><div class="q" data-qid="q8" data-points="1"><p class="q-text">ИИ предложил редкий маршрут и назвал его «самым быстрым». Как безопаснее поступить?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q8-A"><input type="radio" id="q8-A" name="q8" value="A"> <span class="choice-text">A) Сразу отправить водителя, потому что ИИ считает быстро</span></label><label class="choice-opt" for="q8-B"><input type="radio" id="q8-B" name="q8" value="B"> <span class="choice-text">B) Удалить ответ и больше никогда не пользоваться ИИ</span></label><label class="choice-opt" for="q8-C"><input type="radio" id="q8-C" name="q8" value="C"> <span class="choice-text">C) Опубликовать маршрут клиентам без проверки, чтобы сэкономить время</span></label><label class="choice-opt" for="q8-D"><input type="radio" id="q8-D" name="q8" value="D"> <span class="choice-text">D) Сверить маршрут с картой, регламентом и реальными ограничениями перед решением</span></label></div><button type="button" class="check-btn" data-qid="q8">Проверить</button><div class="q-feedback" data-qid="q8"></div></div><div class="q" data-qid="q9" data-points="1"><p class="q-text">Где ИИ реально поможет логисту в начале смены?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q9-A"><input type="radio" id="q9-A" name="q9" value="A"> <span class="choice-text">A) Быстро собрать из писем и чатов список заявок с адресами и сроками</span></label><label class="choice-opt" for="q9-B"><input type="radio" id="q9-B" name="q9" value="B"> <span class="choice-text">B) Самостоятельно подписать договор с перевозчиком без согласования</span></label><label class="choice-opt" for="q9-C"><input type="radio" id="q9-C" name="q9" value="C"> <span class="choice-text">C) Принять на себя юридическую ответственность за срыв поставки</span></label><label class="choice-opt" for="q9-D"><input type="radio" id="q9-D" name="q9" value="D"> <span class="choice-text">D) Точно узнать причину поломки машины без данных от водителя</span></label></div><button type="button" class="check-btn" data-qid="q9">Проверить</button><div class="q-feedback" data-qid="q9"></div></div><div class="q" data-qid="q10" data-points="1"><p class="q-text">В день шторма ИИ предлагает не менять маршрут, чтобы не терять время. Что должен сделать логист?</p><p class="hint"></p><div class="q-options"><label class="choice-opt" for="q10-A"><input type="radio" id="q10-A" name="q10" value="A"> <span class="choice-text">A) Полностью передать ИИ управление сменой</span></label><label class="choice-opt" for="q10-B"><input type="radio" id="q10-B" name="q10" value="B"> <span class="choice-text">B) Учесть подсказку ИИ, но проверить погоду, безопасность и связь с водителем</span></label><label class="choice-opt" for="q10-C"><input type="radio" id="q10-C" name="q10" value="C"> <span class="choice-text">C) Игнорировать любые данные о погоде, если ИИ уже ответил</span></label><label class="choice-opt" for="q10-D"><input type="radio" id="q10-D" name="q10" value="D"> <span class="choice-text">D) Выбрать самый рискованный вариант, лишь бы уложиться в план</span></label></div><button type="button" class="check-btn" data-qid="q10">Проверить</button><div class="q-feedback" data-qid="q10"></div></div></div></section>
+
+      <section id="certificate" class="certificate" hidden>
+        <h2>Сертификат</h2>
+        <p>Поздравляем, <span id="certificate-name"></span>!</p>
+        <p>Вы завершили практический урок «ИИ-диспетчер».</p>
+      </section>
+
+      <footer class="footer">
+        <p>Учебный материал для практического занятия. Ответы проверяются автоматически, итоговую оценку подтверждает преподаватель.</p>
+      </footer>
+    </main>
+  </div>
+  <script>window.EXAM_DATA = {
+  "meta": {
+    "title": "ИИ-диспетчер: собери смену за 90 минут",
+    "subtitle": "Практический урок по введению в искусственный интеллект",
+    "org": "Южный университет",
+    "course": "Введение в искусственный интеллект",
+    "audience": "Колледж · Операционная деятельность в логистике",
+    "duration_min": 90,
+    "legend": "Вы — стажёр диспетчерской службы логистической компании «ТрансЛайн». За одну смену вам нужно обработать входящие заявки, построить маршрут доставки, спрогнозировать спрос на завтра и настроить чат-бота поддержки клиентов. На последней станции вы проверите ответ ИИ и решите, можно ли ему доверять. Успейте собрать всю смену за 90 минут.",
+    "roles": [
+      "Диспетчер",
+      "Аналитик",
+      "Поддержка клиентов"
+    ],
+    "rules": [
+      "Проходите станции по порядку: от брифинга до квиза.",
+      "Можно пользоваться подсказками внутри задания, но не искать готовые ответы в интернете.",
+      "Ваши ответы сохраняются автоматически в браузере.",
+      "На всю смену отведено 90 минут — следите за таймером.",
+      "Сертификат выдаётся при результате 90% и выше."
+    ],
+    "grading": {
+      "excellent": 90,
+      "good": 75,
+      "satisfactory": 60,
+      "max": 100
+    },
+    "final_message": "Смена закрыта: вы доказали, что умеете работать с ИИ как надёжный диспетчер."
+  },
+  "theory": [
+    {
+      "id": "theory-01",
+      "title": "Что такое ИИ и где он в логистике",
+      "lead": "Искусственный интеллект уже помогает логистам каждый день. Разберёмся простыми словами, что это такое и где его границы.",
+      "points": [
+        "ИИ — это не «умная программа», а система, которая сама находит закономерности в данных: учится на примерах и замечает повторяющиеся связи.",
+        "Обычная программа работает по правилам, которые заранее прописал человек. ИИ получает данные и сам выучивает правила по этим данным.",
+        "В логистике ИИ помогает прогнозировать спрос, строить удобные маршруты доставки, сортировать посылки на складе и отвечать клиентам в чат-боте.",
+        "ИИ не понимает смысл как человек, не принимает ответственных решений за людей и может ошибаться, если данные плохие или неполные."
+      ],
+      "example": "Система смотрит на продажи напитков за прошлые месяцы и подсказывает, сколько коробок завезти в магазин завтра, чтобы товар не закончился и не залежался на складе.",
+      "takeaway": "ИИ учится на данных и помогает в рутине, но ответственность и окончательное решение остаются за человеком."
+    },
+    {
+      "id": "theory-02",
+      "title": "Как языковая модель отвечает",
+      "lead": "Языковая модель собирает ответ слово за словом, выбирая вероятное продолжение. Она не понимает задачу как человек и не сверяется с реальными данными сама.",
+      "points": [
+        "Модель предсказывает следующее слово, а не ищет готовый правильный ответ.",
+        "Она не «знает» факты, а угадывает продолжение по вероятностям из обучающих данных.",
+        "Поэтому модель может уверенно ошибаться — это называют галлюцинацией.",
+        "Ответ зависит от контекста запроса: формулировка и детали меняют результат.",
+        "Факты из ответа нужно обязательно проверять по надёжным источникам."
+      ],
+      "example": "Чат-бот уверенно назвал клиенту неверный тариф на срочную доставку, хотя в прайс-листе была другая цена.",
+      "takeaway": "Красивый ответ не значит верный"
+    },
+    {
+      "id": "theory-03",
+      "title": "Как поставить задачу ИИ (промпт)",
+      "lead": "Промпт — это чёткая инструкция для ИИ. От того, как вы сформулируете задачу, зависит, будет ли ответ полезным или бесполезным.",
+      "points": [
+        "Хороший промпт состоит из 4 частей: роль (кем должен быть ИИ), данные (что ему известно), правило (что делать и чего нельзя) и формат (как оформить ответ).",
+        "Чем конкретнее задача, тем лучше результат. Плохой запрос: «Напиши ответ клиенту». Хороший: «Ты оператор доставки. Клиент ждёт заказ №215 уже 40 минут. Напиши вежливый ответ из 3 предложений: извинись, назови новый срок 15 минут, предложи промокод».",
+        "Добавляйте правило безопасности: «Если не знаешь точного ответа — скажи об этом и предложи уточнить у человека». Так ИИ реже будет выдумывать.",
+        "Перед отправкой промпта проверьте: понятно ли, какой результат вы ждёте и по каким данным ИИ должен отвечать."
+      ],
+      "example": "Промпт для чат-бота доставки: «Ты чат-бот службы доставки. Клиент спрашивает, где его заказ. Данные: номер заказа берётся из сообщения клиента, статус — из системы. Правило: не обещай точное время, если статуса нет; если не знаешь — скажи и предложи связаться с оператором. Формат: ответ из 2–3 коротких предложений, вежливый тон».",
+      "takeaway": "Промпт — это техническое задание, а не вопрос."
+    },
+    {
+      "id": "theory-04",
+      "title": "Риски и ответственность при работе с ИИ",
+      "lead": "ИИ экономит время, но использовать его нужно осторожно. Важно понимать риски и помнить, кто отвечает за итоговое решение.",
+      "points": [
+        "Нельзя бездумно вставлять в чат-бот персональные данные клиентов, номера договоров и внутренние документы — они могут попасть к посторонним или сохраниться в системе.",
+        "ИИ учится на данных, поэтому может повторять чужие ошибки и предвзятость: если данные были однобокими, ответ тоже получится неточным или несправедливым.",
+        "ИИ может ошибиться или выдумать правдоподобный ответ. Ответственность за решение несёт человек и компания, а не программа.",
+        "ИИ предлагает варианты и подсказывает, но окончательное решение всегда принимает человек — особенно когда речь о сроках, деньгах и безопасности.",
+        "Если ответ ИИ вызывает сомнение, нужно проверить его по документам, данным или спросить коллегу, а не отправлять клиенту непроверенную информацию."
+      ],
+      "example": "Диспетчер спросил чат-бота о сроке доставки и, не проверив ответ, отправил клиенту выдуманный срок. Груз пришёл позже, клиент пожаловался — отвечать пришлось компании и самому диспетчеру, а не ИИ.",
+      "takeaway": "ИИ — инструмент, ответственность на человеке."
+    }
+  ],
+  "stations": [
+    {
+      "id": "station-01",
+      "title": "Разбор заявок",
+      "goal": "Научиться быстро находить проблемы в списке заявок: опоздания, перегрузы и дубли.",
+      "brief": "Вы стажёр логистической компании. Диспетчер передал вам 20 заявок на доставку за 01.12.2026–10.12.2026. Ваша задача — проверить список и отметить проблемы до начала смены. Откройте файл orders.csv и ответьте на вопросы. Будьте внимательны: ошибки в заявках могут сорвать доставку.",
+      "data_ref": "orders.csv",
+      "questions": [
+        {
+          "id": "s1-q1",
+          "text": "Сколько заявок с опозданием и какие это номера?",
+          "type": "short",
+          "answer_key": [
+            "4",
+            "Z-003",
+            "Z-007",
+            "Z-011",
+            "Z-018"
+          ],
+          "min_matches": 3,
+          "points": 5,
+          "hint": "Фильтр по статусу «опоздание».",
+          "explain": "Опозданий 4: Z-003 (Тюмень), Z-007 (Екатеринбург), Z-011 (Магнитогорск), Z-018 (Магнитогорск). Их нужно разобрать отдельно и уточнить причины."
+        },
+        {
+          "id": "s1-q2",
+          "text": "Какие заявки перегружены (вес больше 1500 кг) и что должен сделать диспетчер?",
+          "type": "choice",
+          "options": [
+            "A) Z-006, Z-010, Z-016 — разделить груз или выделить дополнительный транспорт",
+            "B) Z-006, Z-010, Z-014 — увеличить срок доставки",
+            "C) Z-008, Z-010, Z-016 — отменить заявки"
+          ],
+          "answer": "A",
+          "points": 5,
+          "explain": "Перегружены Z-006 (1600 кг), Z-010 (1800 кг), Z-016 (2100 кг). Для них нужно разделить партию или выделить дополнительный транспорт, иначе рейс небезопасен."
+        },
+        {
+          "id": "s1-q3",
+          "text": "Какие заявки являются дублями и по каким признакам вы их нашли?",
+          "type": "short",
+          "answer_key": [
+            "Z-004",
+            "Z-015",
+            "Челябинск",
+            "02.12.2026",
+            "800"
+          ],
+          "min_matches": 3,
+          "points": 4,
+          "hint": "Сравните город, дату и вес.",
+          "explain": "Дубли — Z-004 и Z-015: одинаковые город (Челябинск), дата (02.12.2026) и вес (800 кг). Один из дублей нужно удалить или объединить."
+        },
+        {
+          "id": "s1-q4",
+          "text": "Какой вывод диспетчеру стоит сделать по итогам разбора заявок?",
+          "type": "choice",
+          "options": [
+            "A) Все заявки можно отправить как есть, проблем нет",
+            "B) Нужно устранить дубли, переназначить транспорт для перегрузов и разобраться с причинами опозданий",
+            "C) Достаточно только связаться с клиентами по опозданиям, остальное не важно"
+          ],
+          "answer": "B",
+          "points": 4,
+          "explain": "Диспетчер должен убрать дубли, решить вопрос с перегрузами и выяснить причины 4 опозданий. Так смена пройдёт без лишних рисков и путаницы."
+        }
+      ],
+      "deliverable": "Короткая заметка диспетчеру: список опозданий, перегрузов и дублей с предлагаемым действием.",
+      "total": 18
+    },
+    {
+      "id": "station-02",
+      "title": "Маршрут из 5 точек",
+      "goal": "Научиться считать время маршрута и выбирать порядок точек так, чтобы уложиться в рабочую смену.",
+      "brief": "Склад находится в Челябинске. Нужно развезти груз 4 клиентам: Екатеринбург (210 км от склада), Тюмень (390 км), Курган (260 км), Магнитогорск (420 км). Машина выезжает в 8:00, скорость 60 км/ч, разгрузка на каждой точке — 40 минут, рабочая смена — 10 часов. Для расчёта кольцевого маршрута используйте порядок и расстояния между соседними точками: Челябинск → Курган 260 км → Екатеринбург 270 км → Тюмень 200 км → Магнитогорск 640 км → Челябинск 420 км. Всего в маршруте 5 точек: склад и 4 клиента.",
+      "questions": [
+        {
+          "id": "s2-q1",
+          "text": "Какой маршрут укладывается в рабочую смену 10 часов?",
+          "type": "choice",
+          "options": [
+            "A) Туда-обратно в Екатеринбург: 210 км + 210 км, 1 разгрузка",
+            "B) Кольцо Челябинск → Курган → Екатеринбург → Челябинск: 260 + 270 + 210 км, 2 разгрузки",
+            "C) Туда-обратно в Тюмень: 390 км + 390 км, 1 разгрузка"
+          ],
+          "answer": "A",
+          "points": 5,
+          "hint": "Посчитай время в пути (расстояние / 60) и прибавь по 40 минут на каждую разгрузку.",
+          "explain": "Вариант A: 420 км / 60 км/ч = 7 часов дороги + 40 минут разгрузка = 7 часов 40 минут. Это меньше 10 часов. Вариант B: 740 км / 60 = 12 часов 20 минут + 80 минут разгрузки = 13 часов 40 минут. Вариант C: 780 км / 60 = 13 часов + 40 минут = 13 часов 40 минут. Укладывается только вариант A."
+        },
+        {
+          "id": "s2-q2",
+          "text": "Что важнее при планировании маршрута на день?",
+          "type": "choice",
+          "options": [
+            "A) Сделать путь как можно короче, даже если в смену не уложимся",
+            "B) Сначала убедиться, что маршрут укладывается в смену и дедлайны, а потом уже сокращать путь",
+            "C) Не считать время заранее, главное — выехать пораньше"
+          ],
+          "answer": "B",
+          "points": 5,
+          "hint": "Подумай, что случится, если маршрут красивый по километрам, но водитель не успевает.",
+          "explain": "Короткий путь бесполезен, если водитель не успевает по смене или клиент не получает груз вовремя. Сначала проверяют ограничения (смена, дедлайны), потом выбирают самый короткий вариант среди тех, что реально выполнимы."
+        },
+        {
+          "id": "s2-q3",
+          "text": "Посчитай время кольцевого маршрута: Челябинск → Курган (260 км) → Екатеринбург (270 км) → Тюмень (200 км) → Магнитогорск (640 км) → Челябинск (420 км). Скорость 60 км/ч, разгрузка 40 минут на каждой из 4 точек. Сколько всего займёт маршрут?",
+          "type": "short",
+          "answer_key": [
+            "32 часа 30 минут",
+            "32,5",
+            "32.5",
+            "32 ч 30 мин",
+            "1950 минут"
+          ],
+          "min_matches": 1,
+          "points": 4,
+          "hint": "Сложи все километры, раздели на 60, потом прибавь 4 разгрузки по 40 минут.",
+          "explain": "Расстояние: 260 + 270 + 200 + 640 + 420 = 1790 км. Время в пути: 1790 / 60 = 29 часов 50 минут. Разгрузки: 4 × 40 минут = 160 минут = 2 часа 40 минут. Итого: 29 часов 50 минут + 2 часа 40 минут = 32 часа 30 минут."
+        },
+        {
+          "id": "s2-q4",
+          "text": "Предложи порядок точек, чтобы уложиться в смену 10 часов. Можно выбрать не все точки. Укажи порядок и посчитай время.",
+          "type": "short",
+          "answer_key": [
+            "Екатеринбург",
+            "Челябинск → Екатеринбург → Челябинск",
+            "7 часов 40 минут",
+            "7 ч 40 мин",
+            "Курган",
+            "9 часов 20 минут",
+            "9 ч 20 мин"
+          ],
+          "min_matches": 2,
+          "points": 4,
+          "hint": "Посмотри на расстояния от склада и попробуй маршрут только до одной ближайшей точки.",
+          "explain": "В смену укладывается поездка до одной ближайшей точки. Вариант 1: Челябинск → Екатеринбург → Челябинск = 420 км, 7 часов в пути + 40 минут разгрузка = 7 часов 40 минут. Вариант 2: Челябинск → Курган → Челябинск = 520 км, 8 часов 40 минут + 40 минут = 9 часов 20 минут. Все 4 точки за 10 часов объехать нельзя."
+        }
+      ],
+      "deliverable": "Запиши выбранный маршрут, расчёт времени (дорога + разгрузки) и вывод: укладывается ли он в смену 10 часов.",
+      "total": 18
+    },
+    {
+      "id": "station-03",
+      "title": "Прогноз спроса на завтра",
+      "goal": "Научиться считать простой прогноз по данным и понимать, когда он может ошибиться.",
+      "brief": "Вы помогаете диспетчеру склада. За последние 7 дней заказов было так: понедельник — 120, вторник — 135, среда — 128, четверг — 150, пятница — 142, суббота — 160, воскресенье — 155. Завтра снова понедельник. Нужно оценить спрос и понять, чему нельзя слепо доверять.",
+      "data_ref": "встроенные данные (7 дней)",
+      "questions": [
+        {
+          "id": "s3-q1",
+          "type": "choice",
+          "text": "Какой прогноз числа заказов на завтра ближе всего к данным за эти 7 дней?",
+          "options": [
+            "A) 110 заказов",
+            "B) 141 заказ",
+            "C) 170 заказов"
+          ],
+          "answer": "B",
+          "points": 5,
+          "hint": "Посчитайте среднее по всем 7 дням.",
+          "explain": "Сумма заказов: 120 + 135 + 128 + 150 + 142 + 160 + 155 = 990. Среднее: 990 / 7 = 141,4. Округляем до 141. Это ближе всего к варианту B."
+        },
+        {
+          "id": "s3-q2",
+          "type": "choice",
+          "text": "Что будет, если модель обучили только на буднях (понедельник–пятница)?",
+          "options": [
+            "A) Модель станет точнее в выходные",
+            "B) Модель не увидит высокий спрос выходных и будет занижать прогноз",
+            "C) Ничего не изменится, дни недели не важны"
+          ],
+          "answer": "B",
+          "points": 5,
+          "hint": "Сравните заказы в будни и в выходные.",
+          "explain": "В буднях спрос от 120 до 150, а в выходные — 160 и 155. Если модель не видела выходные, она не знает про этот рост и даст слишком низкий прогноз."
+        },
+        {
+          "id": "s3-q3",
+          "type": "short",
+          "text": "Посчитайте среднее число заказов за 7 дней. Ответ округлите до целого числа.",
+          "answer_key": [
+            "141"
+          ],
+          "min_matches": 1,
+          "points": 4,
+          "hint": "Сложите все 7 чисел и разделите на 7.",
+          "explain": "120 + 135 + 128 + 150 + 142 + 160 + 155 = 990. 990 / 7 = 141,4, после округления получаем 141."
+        },
+        {
+          "id": "s3-q4",
+          "type": "short",
+          "text": "Назовите 2 фактора, которые могут сломать прогноз спроса на завтра.",
+          "answer_key": [
+            "праздник",
+            "акция",
+            "распродажа",
+            "погода",
+            "сбой",
+            "перебой",
+            "реклама",
+            "выходной",
+            "каникулы",
+            "забастовка",
+            "доставка",
+            "сезон"
+          ],
+          "min_matches": 2,
+          "points": 4,
+          "hint": "Подумайте, что резко меняет число заказов.",
+          "explain": "Прогноз ломают события, которых не было в прошлых данных: праздник, акция, плохая погода, сбой сайта или доставки, резкая реклама. Поэтому прогноз нужно проверять, а не принимать слепо."
+        }
+      ],
+      "deliverable": "Запишите среднее за 7 дней, выбранный прогноз на завтра и два фактора, которые могут сделать прогноз неверным.",
+      "total": 18
+    },
+    {
+      "id": "station-04",
+      "title": "Промпт для чат-бота поддержки",
+      "goal": "Научиться писать понятный промпт, чтобы бот отвечал честно и по делу.",
+      "brief": "Клиент пишет в чат: «Где моя посылка?» У бота есть только номер заявки. Твоя задача — составить промпт, чтобы бот отвечал вежливо, по делу и не выдумывал сроки доставки.",
+      "data_ref": null,
+      "questions": [
+        {
+          "id": "s4-q1",
+          "text": "Клиент пишет: «Где моя посылка?» У бота есть только номер заявки. Напиши промпт из 4 частей: роль, данные, правило и формат ответа.",
+          "type": "short",
+          "answer_key": [
+            "роль",
+            "данные",
+            "не выдумывай",
+            "формат"
+          ],
+          "min_matches": 3,
+          "points": 5,
+          "hint": "Назови все 4 части по имени.",
+          "explain": "Хороший промпт задаёт роль бота, указывает данные (номер заявки), ставит правило не выдумывать и задаёт понятный формат ответа."
+        },
+        {
+          "id": "s4-q2",
+          "text": "Что бот должен написать клиенту, если по номеру заявки данных нет?",
+          "type": "short",
+          "answer_key": [
+            "передай оператору",
+            "не выдумывай",
+            "нет данных"
+          ],
+          "min_matches": 1,
+          "points": 5,
+          "hint": "Бот не угадывает, а зовёт человека.",
+          "explain": "Если данных нет, бот честно сообщает об этом и передаёт вопрос оператору. Сроки и статус выдумывать нельзя."
+        },
+        {
+          "id": "s4-q3",
+          "text": "Какой промпт лучше для этого бота и почему?",
+          "type": "choice",
+          "options": [
+            "A) Ответь клиенту, где его посылка. Придумай правдоподобный срок доставки.",
+            "B) Ты вежливый оператор поддержки. Данные: номер заявки. Правило: не выдумывай сроки и статус. Формат: короткий ответ по делу, что известно и что сделать дальше.",
+            "C) Пиши длинно и подробно, добавь рекламу компании."
+          ],
+          "answer": "B",
+          "points": 4,
+          "explain": "В варианте B есть роль, данные, правило и понятный формат. Вариант A заставляет выдумывать, а вариант C не решает вопрос клиента."
+        },
+        {
+          "id": "s4-q4",
+          "text": "Что нельзя разрешать боту поддержки?",
+          "type": "choice",
+          "options": [
+            "A) Отвечать вежливо и по делу.",
+            "B) Просить номер заявки, если его нет.",
+            "C) Выдумывать сроки доставки и статус посылки."
+          ],
+          "answer": "C",
+          "points": 4,
+          "explain": "Бот не должен придумывать факты. Если информации нет, он честно об этом говорит и передаёт вопрос оператору."
+        }
+      ],
+      "deliverable": "Запиши готовый промпт из 4 частей и ответ бота на случай, когда данных по заявке нет.",
+      "total": 18
+    },
+    {
+      "id": "station-05",
+      "title": "Проверка ответа ИИ",
+      "goal": "Научиться находить выдуманные факты в ответе нейросети и исправлять их.",
+      "brief": "Чат-бот логистической компании ответил клиенту: «Доставка из Челябинска в Тюмень занимает 3 часа, тариф 12 рублей за кг, а по понедельникам склад не работает». Перед отправкой нужно проверить ответ. На самом деле расстояние 390 км, дорога занимает примерно 6,5 часов, тариф 18 рублей за кг, а склад работает ежедневно. Найди ошибки и подготовь правильный ответ.",
+      "data_ref": "ответ чат-бота",
+      "questions": [
+        {
+          "id": "s5-q1",
+          "text": "Какие утверждения в ответе ИИ неверные?",
+          "type": "choice",
+          "options": [
+            "A) Неверны только время в пути и тариф",
+            "B) Неверны время в пути, тариф и день работы склада",
+            "C) Неверно только то, что склад не работает по понедельникам",
+            "D) Все утверждения в ответе верные"
+          ],
+          "answer": "B",
+          "points": 5,
+          "hint": "Сверь каждое число и факт с реальными данными.",
+          "explain": "Неверны все три утверждения: в пути не 3 часа, а около 6,5 часов; тариф не 12, а 18 рублей за кг; склад работает ежедневно, а не только не по понедельникам."
+        },
+        {
+          "id": "s5-q2",
+          "text": "Почему нейросеть могла дать такой ответ?",
+          "type": "choice",
+          "options": [
+            "A) Она может уверенно придумать правдоподобные, но неверные факты",
+            "B) Она специально хотела обмануть клиента",
+            "C) Она всегда берёт данные только из официальных документов компании",
+            "D) Если ответ написан уверенно, в нём не может быть ошибок"
+          ],
+          "answer": "A",
+          "points": 5,
+          "hint": "Нейросеть подбирает вероятный текст, а не проверяет факты.",
+          "explain": "Нейросеть иногда «галлюцинирует»: пишет гладко и уверенно, но подставляет неверные числа или факты. Поэтому такие ответы нужно проверять."
+        },
+        {
+          "id": "s5-q3",
+          "text": "Как проверить факты из ответа ИИ про доставку?",
+          "type": "short",
+          "answer_key": [
+            "проверить",
+            "источник",
+            "3 часа",
+            "12 рублей"
+          ],
+          "min_matches": 2,
+          "points": 4,
+          "hint": "Где можно найти реальные цифры по маршруту и тарифу?",
+          "explain": "Нужно проверить факты по надёжному источнику: открыть карту или планировщик маршрута, посмотреть тариф в прайс-листе компании и сверить график работы склада. Например, claims про 3 часа и 12 рублей легко проверить по карте и тарифам."
+        },
+        {
+          "id": "s5-q4",
+          "text": "Что написать клиенту вместо выдуманных цифр?",
+          "type": "short",
+          "answer_key": [
+            "6,5",
+            "18",
+            "ежедневно"
+          ],
+          "min_matches": 2,
+          "points": 4,
+          "hint": "Дай честный ответ с правильными числами.",
+          "explain": "Лучше написать проверенные данные: доставка из Челябинска в Тюмень занимает примерно 6,5 часов, тариф 18 рублей за кг, склад работает ежедневно. Если чего-то не знаете точно, лучше проверить и честно уточнить."
+        }
+      ],
+      "deliverable": "Запиши список ложных утверждений и правильный вариант ответа клиенту.",
+      "total": 18
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "text": "Складская программа сама начала лучше предлагать, куда поставить товар, после анализа прошлых отгрузок. Что это говорит о системе?",
+      "options": [
+        "A) Она нашла закономерности в данных и использует их для новых решений",
+        "B) Она работает только потому, что в неё заранее вписали все готовые ответы",
+        "C) Она стала искусственным интеллектом только после подключения к интернету",
+        "D) Она не может ошибаться, раз сама улучшила результат"
+      ],
+      "answer": "A",
+      "points": 1,
+      "explain": "Современный ИИ полезен тем, что учится на примерах и находит в данных закономерности, а не хранит готовый список ответов.",
+      "type": "choice"
+    },
+    {
+      "id": "q2",
+      "text": "Почему диспетчеру полезно доверить ИИ первичную сортировку однотипных заявок?",
+      "options": [
+        "A) Тогда диспетчер вообще не нужен на смене",
+        "B) Потому что ИИ лучше человека понимает эмоции клиента по телефону",
+        "C) ИИ быстро разбирает рутину, а человек проверяет сложные и спорные случаи",
+        "D) Потому что после сортировки заявки уже не нужно проверять"
+      ],
+      "answer": "C",
+      "points": 1,
+      "explain": "Сильная сторона ИИ — быстро обрабатывать много похожих задач. Ответственность и проверка сложных случаев остаются за человеком.",
+      "type": "choice"
+    },
+    {
+      "id": "q3",
+      "text": "Чат-бот уверенно написал клиенту несуществующий номер склада. Почему так могло получиться?",
+      "options": [
+        "A) Чат-бот специально решил обмануть клиента",
+        "B) Он подбирает правдоподобное продолжение текста, а не проверяет факт по базе",
+        "C) Любая языковая модель всегда знает точные номера всех складов",
+        "D) Ошибка возникла только потому, что вопрос был написан по-русски"
+      ],
+      "answer": "B",
+      "points": 1,
+      "explain": "Языковая модель строит ответ по вероятностям слов. Без проверки по источникам она может выдать убедительную, но неверную информацию.",
+      "type": "choice"
+    },
+    {
+      "id": "q4",
+      "text": "Вы попросили ИИ составить ответ клиенту о задержке груза. Как модель получает свой ответ?",
+      "options": [
+        "A) Она звонит на склад и узнаёт ситуацию в реальном времени",
+        "B) Она понимает задачу как человек и выбирает единственно правильный текст",
+        "C) Она копирует ответ из одного проверенного учебника",
+        "D) Она предсказывает подходящие слова на основе вашего запроса и данных обучения"
+      ],
+      "answer": "D",
+      "points": 1,
+      "explain": "Модель не «смотрит в мир» сама по себе: она формирует текст, который статистически подходит к запросу и контексту.",
+      "type": "choice"
+    },
+    {
+      "id": "q5",
+      "text": "Вы хотите, чтобы ИИ помог написать сообщение водителю о переносе доставки. Что лучше добавить в запрос?",
+      "options": [
+        "A) Только слово «напиши» без деталей",
+        "B) Роль, задачу, известные факты и нужный формат ответа",
+        "C) Как можно больше сложных терминов, даже если они не относятся к делу",
+        "D) Просьбу угадать адрес и время, которые вы не указали"
+      ],
+      "answer": "B",
+      "points": 1,
+      "explain": "Понятный контекст, факты и формат помогают модели дать полезный ответ. Недостающие данные ИИ может додумать.",
+      "type": "choice"
+    },
+    {
+      "id": "q6",
+      "text": "Какой запрос скорее даст полезный черновик письма поставщику?",
+      "options": [
+        "A) «Ты диспетчер. Напиши короткое вежливое письмо поставщику: рейс №245 задерживается на 2 часа, новый ETA 16:30»",
+        "B) «Напиши что-нибудь про поставку»",
+        "C) «Сделай нормально»",
+        "D) «Письмо срочно!!!»"
+      ],
+      "answer": "A",
+      "points": 1,
+      "explain": "В хорошем запросе есть роль, цель, конкретные данные и ожидаемый результат. Это снижает риск лишних или неверных деталей.",
+      "type": "choice"
+    },
+    {
+      "id": "q7",
+      "text": "Какие данные опаснее всего вставлять в публичный чат-бот при работе с заявками?",
+      "options": [
+        "A) Общий вопрос о том, как вежливо ответить клиенту",
+        "B) Учебный пример маршрута без имён и номеров",
+        "C) Список с фамилиями клиентов, телефонами и адресами доставки",
+        "D) Просьбу проверить текст сообщения на ошибки"
+      ],
+      "answer": "C",
+      "points": 1,
+      "explain": "Персональные данные и данные клиентов нельзя передавать в сторонние сервисы без разрешения: это риск утечки и нарушения правил.",
+      "type": "choice"
+    },
+    {
+      "id": "q8",
+      "text": "ИИ предложил редкий маршрут и назвал его «самым быстрым». Как безопаснее поступить?",
+      "options": [
+        "A) Сразу отправить водителя, потому что ИИ считает быстро",
+        "B) Удалить ответ и больше никогда не пользоваться ИИ",
+        "C) Опубликовать маршрут клиентам без проверки, чтобы сэкономить время",
+        "D) Сверить маршрут с картой, регламентом и реальными ограничениями перед решением"
+      ],
+      "answer": "D",
+      "points": 1,
+      "explain": "Ответ ИИ — это подсказка, а не готовое решение. Важные факты и ограничения нужно проверять по надёжным источникам.",
+      "type": "choice"
+    },
+    {
+      "id": "q9",
+      "text": "Где ИИ реально поможет логисту в начале смены?",
+      "options": [
+        "A) Быстро собрать из писем и чатов список заявок с адресами и сроками",
+        "B) Самостоятельно подписать договор с перевозчиком без согласования",
+        "C) Принять на себя юридическую ответственность за срыв поставки",
+        "D) Точно узнать причину поломки машины без данных от водителя"
+      ],
+      "answer": "A",
+      "points": 1,
+      "explain": "ИИ хорошо помогает собирать и структурировать информацию из многих сообщений. Решения и ответственность остаются у специалиста.",
+      "type": "choice"
+    },
+    {
+      "id": "q10",
+      "text": "В день шторма ИИ предлагает не менять маршрут, чтобы не терять время. Что должен сделать логист?",
+      "options": [
+        "A) Полностью передать ИИ управление сменой",
+        "B) Учесть подсказку ИИ, но проверить погоду, безопасность и связь с водителем",
+        "C) Игнорировать любые данные о погоде, если ИИ уже ответил",
+        "D) Выбрать самый рискованный вариант, лишь бы уложиться в план"
+      ],
+      "answer": "B",
+      "points": 1,
+      "explain": "ИИ не видит всю ситуацию на дороге. Человек принимает решение, опираясь на безопасность, актуальные данные и здравый смысл.",
+      "type": "choice"
+    }
+  ]
+};</script>
+  <script src="app.js"></script>
+</body>
+</html>
